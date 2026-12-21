@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Homenagem Especial de Natal • Prof. Ródnei Almeida Souza</title>
+  <style>
+    :root {
+      --bg-1: #04101e;
+      --bg-2: #0a2540;
+      --card-bg: rgba(10, 26, 46, 0.88);
+      --card-border: rgba(56, 189, 248, 0.34);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --gold: #fbbf24;
+      --gold-light: #fde68a;
+      --emerald: #10b981;
+      --cyan: #38bdf8;
+      --blue-royal: #1d4ed8;
+      --blue-bright: #0284c7;
+      --crimson: #e11d48;
+      --panel-bg: rgba(255, 255, 255, 0.06);
+      --shadow: 0 28px 60px -12px rgba(0, 0, 0, 0.75);
+    }
+
+    [data-theme="light"] {
+      --bg-1: #f0f9ff;
+      --bg-2: #dbeafe;
+      --card-bg: rgba(255, 255, 255, 0.93);
+      --card-border: rgba(2, 132, 199, 0.25);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --gold: #d97706;
+      --gold-light: #b45309;
+      --emerald: #059669;
+      --cyan: #0284c7;
+      --blue-royal: #1e40af;
+      --blue-bright: #0369a1;
+      --crimson: #be123c;
+      --panel-bg: rgba(15, 23, 42, 0.05);
+      --shadow: 0 22px 45px -15px rgba(15, 23, 42, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 15%, var(--bg-2), var(--bg-1));
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      padding: 18px;
+      overflow-x: hidden;
+      transition: background 0.45s ease, color 0.45s ease;
+    }
+
+    canvas#bgCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    canvas#fxCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .top-bar {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 40;
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transition: transform 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .container {
+      width: min(560px, 100%);
+      position: relative;
+      z-index: 15;
+      margin-top: 34px;
+      margin-bottom: 16px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      padding: clamp(22px, 5vw, 36px);
+      box-shadow: var(--shadow);
+      text-align: center;
+      animation: revealCard 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes revealCard {
+      from { opacity: 0; transform: translateY(22px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--cyan);
+      border: 1px solid var(--card-border);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(1.58rem, 5vw, 2.15rem);
+      line-height: 1.2;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .gold-text {
+      background: linear-gradient(90deg, #fde68a, var(--gold), #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    p {
+      font-size: clamp(0.94rem, 3.4vw, 1.02rem);
+      line-height: 1.62;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    /* ========= CAIXA DE PRESENTE AZUL SAFIRA / CELESTE ========= */
+    .gift-stage {
+      position: relative;
+      width: 170px;
+      height: 176px;
+      margin: 14px auto 22px;
+      cursor: pointer;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      transition: transform 0.25s ease;
+    }
+
+    .gift-stage:hover {
+      transform: scale(1.05);
+    }
+
+    .gift-glow {
+      position: absolute;
+      width: 165px;
+      height: 165px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.45), rgba(29, 78, 216, 0.15) 60%, transparent 75%);
+      top: 6px;
+      animation: pulseGlow 2.2s infinite alternate;
+    }
+
+    @keyframes pulseGlow {
+      from { transform: scale(0.92); opacity: 0.7; }
+      to { transform: scale(1.16); opacity: 1; }
+    }
+
+    .gift-lid {
+      position: relative;
+      z-index: 3;
+      width: 152px;
+      height: 36px;
+      background: linear-gradient(135deg, #0284c7, #2563eb, #38bdf8);
+      border-radius: 10px;
+      border: 1.5px solid rgba(253, 230, 138, 0.8);
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.45);
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+    }
+
+    .gift-lid::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 24px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #f59e0b, #fde68a, #f59e0b);
+    }
+
+    .gift-bow {
+      position: absolute;
+      top: -23px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 2px;
+    }
+
+    .bow-loop {
+      width: 27px;
+      height: 23px;
+      border: 4px solid #fde68a;
+      border-radius: 50% 50% 0 50%;
+      background: rgba(251, 191, 36, 0.4);
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.4);
+    }
+
+    .bow-loop.right {
+      border-radius: 50% 50% 50% 0;
+    }
+
+    .gift-body {
+      position: relative;
+      z-index: 2;
+      width: 138px;
+      height: 106px;
+      background: linear-gradient(160deg, #1e3a8a, #1d4ed8, #0284c7);
+      border-radius: 0 0 16px 16px;
+      border: 1.5px solid rgba(253, 230, 138, 0.65);
+      border-top: none;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 20px 35px rgba(3, 105, 161, 0.55);
+      overflow: hidden;
+    }
+
+    .gift-body::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 24px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #f59e0b, #fde68a, #f59e0b);
+    }
+
+    .gift-tag {
+      position: relative;
+      z-index: 4;
+      background: #07192f;
+      color: #fde68a;
+      border: 1.5px solid #38bdf8;
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      transform: rotate(-4deg);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .gift-stage.opening .gift-lid {
+      transform: translateY(-60px) rotate(-16deg) scale(1.06);
+      opacity: 0;
+    }
+
+    /* ========= ÁRVORE PERIÓDICA INTERATIVA + CARTÃO PENDURADO ========= */
+    .chem-tree-wrap {
+      position: relative;
+      margin: 4px auto 14px;
+      padding: 14px 10px;
+      border-radius: 22px;
+      background: var(--panel-bg);
+      border: 1px solid var(--card-border);
+    }
+
+    .chem-tree-title {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .pt-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 7px;
+      position: relative;
+    }
+
+    .el-tile {
+      width: 56px;
+      height: 60px;
+      border-radius: 11px;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+      transition: transform 0.18s ease, box-shadow 0.25s ease, border-color 0.2s ease;
+    }
+
+    .el-tile:hover {
+      transform: translateY(-3px) scale(1.06);
+    }
+
+    .el-tile.selected {
+      transform: scale(1.08);
+      box-shadow: 0 0 18px var(--gold);
+      border-color: #ffffff;
+    }
+
+    .el-num {
+      position: absolute;
+      top: 3px;
+      left: 5px;
+      font-size: 0.58rem;
+      opacity: 0.85;
+      font-weight: 700;
+    }
+
+    .el-sym {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .el-name {
+      font-size: 0.55rem;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+
+    .el-gold {
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.36), rgba(251, 191, 36, 0.18));
+      border-color: #fbbf24;
+      color: #fde68a;
+    }
+
+    .el-green {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.34), rgba(5, 150, 105, 0.16));
+      border-color: #34d399;
+      color: #a7f3d0;
+    }
+
+    .el-red {
+      background: linear-gradient(145deg, rgba(225, 29, 72, 0.36), rgba(190, 18, 60, 0.18));
+      border-color: #fb7185;
+      color: #fecdd3;
+    }
+
+    .el-cyan {
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.36), rgba(2, 132, 199, 0.18));
+      border-color: #38bdf8;
+      color: #bae6fd;
+    }
+
+    .el-purple {
+      background: linear-gradient(145deg, rgba(168, 85, 247, 0.36), rgba(126, 34, 206, 0.18));
+      border-color: #c084fc;
+      color: #e9d5ff;
+    }
+
+    [data-theme="light"] .el-gold { color: #92400e; }
+    [data-theme="light"] .el-green { color: #065f46; }
+    [data-theme="light"] .el-red { color: #9f1239; }
+    [data-theme="light"] .el-cyan { color: #075985; }
+    [data-theme="light"] .el-purple { color: #581c87; }
+
+    /* CARTÃO PENDURADO NA ÁRVORE */
+    .hanging-card-btn {
+      background: linear-gradient(135deg, #be123c, #e11d48);
+      color: #fff;
+      border: 2px solid #fde68a;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 8px 18px rgba(225, 29, 72, 0.45);
+      animation: swingCard 2.2s ease-in-out infinite;
+      transform-origin: top center;
+      margin-top: 4px;
+    }
+
+    @keyframes swingCard {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+    }
+
+    .tree-trunk-chem {
+      width: 48px;
+      height: 18px;
+      margin: 4px auto 0;
+      border-radius: 0 0 8px 8px;
+      background: linear-gradient(90deg, #78350f, #92400e);
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #fde68a;
+      display: grid;
+      place-items: center;
+    }
+
+    .wish-banner {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px dashed var(--gold);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.45;
+    }
+
+    /* ========= JUKEBOX DE MÚSICAS NATALINAS COMPLETAS ========= */
+    .music-panel {
+      background: var(--panel-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 14px;
+      margin: 12px 0;
+    }
+
+    .music-header {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .playlist-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .track-btn {
+      background: var(--panel-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 9px 10px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .track-btn.active {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+      border-color: #fde68a;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.45);
+    }
+
+    .player-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--card-border);
+    }
+
+    .lyric-line {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-align: left;
+      flex: 1;
+      font-style: italic;
+    }
+
+    /* ========= MODAL / CARTÃO DA MENSAGEM ABERTA DA ÁRVORE ========= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 8, 20, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 45;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .letter-modal {
+      width: min(520px, 100%);
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: var(--card-bg);
+      border: 2px solid var(--gold);
+      border-radius: 26px;
+      padding: clamp(20px, 5vw, 32px);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+      text-align: left;
+      position: relative;
+      animation: popModal 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes popModal {
+      from { opacity: 0; transform: scale(0.9) translateY(16px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .letter-modal h2 {
+      font-size: 1.35rem;
+      color: var(--gold);
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .letter-modal p {
+      color: var(--text-main);
+      font-size: 0.96rem;
+      margin-bottom: 12px;
+    }
+
+    .signature {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--card-border);
+      text-align: right;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.95);
+    }
+
+    .btn-blue {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(2, 132, 199, 0.42);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #1e1b4b;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.32);
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #be123c, #e11d48);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(225, 29, 72, 0.35);
+    }
+
+    .btn-sec {
+      background: var(--panel-bg);
+      color: var(--text-main);
+      border: 1px solid var(--card-border);
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bgCanvas"></canvas>
+  <canvas id="fxCanvas"></canvas>
+
+  <div class="top-bar">
+    <button class="icon-btn" id="themeBtn">
+      <span id="themeIcon">☀️</span> <span id="themeText">Modo Diurno</span>
+    </button>
+  </div>
+
+  <main class="container">
+    <!-- ETAPA 1: CAIXA DE PRESENTE AZUL -->
+    <section class="card" id="giftScreen">
+      <span class="badge">🎄 Homenagem Especial • Aulão ENEM</span>
+      <h1>Para o Professor &amp; Orientador<br><span class="gold-text">Ródnei Almeida Souza</span></h1>
+      <p>
+        Uma surpresa natalina preparada com muita gratidão pelo seu apoio e orientação. Toque na caixa azul para abrir:
+      </p>
+
+      <div class="gift-stage" id="giftBox" title="Clique para abrir o presente">
+        <div class="gift-glow"></div>
+        <div class="gift-lid">
+          <div class="gift-bow">
+            <div class="bow-loop"></div>
+            <div class="bow-loop right"></div>
+          </div>
+        </div>
+        <div class="gift-body">
+          <span class="gift-tag">Química • ENEM 🧪</span>
+        </div>
+      </div>
+
+      <button class="btn btn-blue" id="openGiftBtn">🎁 Abrir Caixa de Presente</button>
+    </section>
+
+    <!-- ETAPA 2: ÁRVORE PERIÓDICA, MÚSICAS CONTÍNUAS E FOGOS -->
+    <section class="card hidden" id="cardScreen">
+      <span class="badge">⚛️ Boas Festas • Projeto Aulão ENEM</span>
+      <h1>Feliz Natal,<br><span class="gold-text">Prof. Ródnei Almeida Souza!</span></h1>
+
+      <!-- ÁRVORE PERIÓDICA COM DESEJOS E CARTÃO PENDURADO -->
+      <div class="chem-tree-wrap">
+        <div class="chem-tree-title">🎄 Toque nos elementos para ler um desejo ou no cartão pendurado!</div>
+
+        <div class="pt-row">
+          <div class="el-tile el-gold" data-wish="🌟 Desejo de Ouro (Au): Que o senhor tenha um Natal brilhante, próspero e repleto de conquistas que honrem toda a sua dedicação!">
+            <span class="el-num">79</span>
+            <span class="el-sym">Au</span>
+            <span class="el-name">Ouro</span>
+          </div>
+        </div>
+
+        <div class="pt-row">
+          <div class="el-tile el-green" data-wish="💚 Desejo de Ferro (Fe): Que nunca lhe falte saúde, força e energia para continuar inspirando gerações de estudantes!">
+            <span class="el-num">26</span>
+            <span class="el-sym">Fe</span>
+            <span class="el-name">Ferro</span>
+          </div>
+          <div class="el-tile el-red" data-wish="❤️ Desejo de Lítio (Li): Que cada dia do novo ano seja leve, alegre e cheio de boas vibrações ao lado da sua família!">
+            <span class="el-num">3</span>
+            <span class="el-sym">Li</span>
+            <span class="el-name">Lítio</span>
+          </div>
+        </div>
+
+        <div class="pt-row">
+          <div class="el-tile el-cyan" data-wish="🩵 Desejo de Sódio (Na): Que a sua vida e suas aulas continuem tendo sempre o tempero perfeito da sabedoria e do entusiasmo!">
+            <span class="el-num">11</span>
+            <span class="el-sym">Na</span>
+            <span class="el-name">Sódio</span>
+          </div>
+          <div class="el-tile el-purple" data-wish="💜 Desejo de Tântalo (Ta): Que todos os seus projetos científicos e educacionais cresçam com solidez e reconhecimento!">
+            <span class="el-num">73</span>
+            <span class="el-sym">Ta</span>
+            <span class="el-name">Tântalo</span>
+          </div>
+          <div class="el-tile el-green" data-wish="✨ Desejo de Alumínio (Al): Que o seu talento continue iluminando caminhos e transformando sonhos em aprovações!">
+            <span class="el-num">13</span>
+            <span class="el-sym">Al</span>
+            <span class="el-name">Alumínio</span>
+          </div>
+        </div>
+
+        <!-- CARTÃO PENDURADO NA ÁRVORE -->
+        <div style="margin: 8px 0 4px;">
+          <button class="hanging-card-btn" id="treeCardBtn">
+            💌 Abrir Cartão Pendurado na Árvore
+          </button>
+        </div>
+
+        <div class="tree-trunk-chem">H₂O</div>
+        <div class="wish-banner" id="wishBanner">
+          ✨ Selecione qualquer elemento da árvore acima para ler um desejo especial para você, Professor!
+        </div>
+      </div>
+
+      <!-- TRILHA SONORA CONTÍNUA -->
+      <div class="music-panel">
+        <div class="music-header">🎶 Trilha Sonora Natalina (Toca continuamente até você pausar)</div>
+        <div class="playlist-grid">
+          <button class="track-btn" data-track="noiteFeliz">🌟 Noite Feliz</button>
+          <button class="track-btn" data-track="bateOSino">🔔 Bate o Sino</button>
+          <button class="track-btn" data-track="weWish">🎄 We Wish You a Merry Christmas</button>
+          <button class="track-btn" data-track="joyToTheWorld">🎺 Mundo Feliz</button>
+        </div>
+        <div class="player-footer">
+          <div class="lyric-line" id="lyricDisplay">Trilha sonora iniciando... 🎶</div>
+          <button class="btn btn-sec" id="stopMusicBtn" style="padding: 6px 12px; font-size: 0.78rem;">⏹️ Parar Música</button>
+        </div>
+      </div>
+
+      <!-- CONTROLES DE FOGOS CONTÍNUOS E CAIXA -->
+      <div class="actions">
+        <button class="btn btn-gold" id="toggleFireworksBtn">🎆 Fogos de Artifício: ATIVOS</button>
+        <button class="btn btn-sec" id="closeGiftBtn">🎁 Fechar Caixa</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL DO CARTÃO PENDURADO NA ÁRVORE -->
+  <div class="modal-backdrop hidden" id="letterModal">
+    <div class="letter-modal">
+      <h2>🎄 Feliz Natal, Prof. Ródnei Almeida Souza!</h2>
+      <p>
+        Prezado <strong>Professor e Orientador Ródnei Almeida Souza</strong>,
+      </p>
+      <p>
+        Neste Natal, quero expressar minha mais sincera <strong>gratidão pela oportunidade que me foi concedida de fazer parte do seu projeto no Aulão ENEM</strong>. Participar dessa iniciativa sob a sua orientação foi uma experiência transformadora e inspiradora.
+      </p>
+      <p>
+        Assim como um verdadeiro catalisador na Química, o senhor transforma o conhecimento em entusiasmo, abre caminhos e diminui a energia de ativação para que cada estudante alcance o seu melhor.
+      </p>
+      <p>
+        Desejo ao senhor e à sua família um <strong>Feliz Natal</strong> repleto de paz, saúde, união e luz, e um <strong>Próspero Ano Novo</strong> com ainda mais realizações e projetos de sucesso!
+      </p>
+      <div class="signature">Com admiração, respeito e muita gratidão ✨</div>
+
+      <div style="text-align: center; margin-top: 18px;">
+        <button class="btn btn-blue" id="closeModalBtn">✨ Voltar para a Árvore</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ========= 1. MODO DIURNO / NOTURNO ========= */
+    const htmlEl = document.documentElement;
+    const themeBtn = document.getElementById("themeBtn");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeText = document.getElementById("themeText");
+
+    themeBtn.addEventListener("click", () => {
+      const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      htmlEl.setAttribute("data-theme", next);
+      themeIcon.textContent = next === "light" ? "🌙" : "☀️";
+      themeText.textContent = next === "light" ? "Modo Noturno" : "Modo Diurno";
+    });
+
+    /* ========= 2. MOTOR DE ÁUDIO CONTÍNUO (PLAYLIST COMPLETA EM LOOP) ========= */
+    let audioCtx = null;
+    let songTimers = [];
+    let isMusicRunning = false;
+    const trackOrder = ["noiteFeliz", "bateOSino", "weWish", "joyToTheWorld"];
+    let currentTrackIdx = 0;
+
+    function getCtx() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playNote(freq, dur = 0.3, bassFreq = null, vol = 0.15) {
+      if (!freq) return;
+      try {
+        const ctx = getCtx();
+        const now = ctx.currentTime;
+
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc1.type = "triangle";
+        osc2.type = "sine";
+        osc1.frequency.setValueAtTime(freq, now);
+        osc2.frequency.setValueAtTime(freq * 2, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + dur * 0.96);
+
+        osc1.connect(gain);
+        osc2.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + dur);
+        osc2.stop(now + dur);
+
+        if (bassFreq) {
+          const bassOsc = ctx.createOscillator();
+          const bassGain = ctx.createGain();
+          bassOsc.type = "sine";
+          bassOsc.frequency.setValueAtTime(bassFreq, now);
+          bassGain.gain.setValueAtTime(0.001, now);
+          bassGain.gain.linearRampToValueAtTime(vol * 0.65, now + 0.03);
+          bassGain.gain.exponentialRampToValueAtTime(0.0008, now + dur * 1.15);
+          bassOsc.connect(bassGain);
+          bassGain.connect(ctx.destination);
+          bassOsc.start(now);
+          bassOsc.stop(now + dur * 1.15);
+        }
+      } catch (_) {}
+    }
+
+    const F = {
+      C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, G3: 196.00, A3: 220.00, B3: 246.94,
+      C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, Fs4: 369.99, G4: 392.00, A4: 440.00, Bb4: 466.16, B4: 493.88,
+      C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99
+    };
+
+    const playlist = {
+      noiteFeliz: {
+        title: "Noite Feliz",
+        notes: [
+          { f: F.G4, b: F.C3, d: 0.60, txt: "🌟 Noite feliz, noite feliz..." },
+          { f: F.A4, b: null, d: 0.22, txt: "🌟 Noite feliz, noite feliz..." },
+          { f: F.G4, b: null, d: 0.40, txt: "🌟 Noite feliz, noite feliz..." },
+          { f: F.E4, b: F.C3, d: 0.95, txt: "✨ Ó Senhor, Deus de amor... 🎶" },
+          { f: F.G4, b: F.C3, d: 0.60, txt: "🌟 Noite feliz, noite feliz..." },
+          { f: F.A4, b: null, d: 0.22, txt: "🌟 Noite feliz, noite feliz..." },
+          { f: F.G4, b: null, d: 0.40, txt: "🌟 Noite feliz, noite feliz..." },
+          { f: F.E4, b: F.C3, d: 0.95, txt: "❤️ Deus de amor... 🎶" },
+          { f: F.D5, b: F.G3, d: 0.75, txt: "🕊️ Pobrezinho nasceu em Belém..." },
+          { f: F.D5, b: null, d: 0.38, txt: "🕊️ Pobrezinho nasceu em Belém..." },
+          { f: F.B4, b: F.G3, d: 0.95, txt: "⭐ Eis na lapa Jesus, nosso bem! ✨" },
+          { f: F.C5, b: F.C3, d: 0.75, txt: "🎄 Dorme em paz, ó Jesus..." },
+          { f: F.C5, b: null, d: 0.38, txt: "🎄 Dorme em paz, ó Jesus..." },
+          { f: F.G4, b: F.C3, d: 0.95, txt: "🎄 Dorme em paz, ó Jesus..." },
+          { f: F.A4, b: F.F3, d: 0.75, txt: "✨ Feliz Natal, Prof. Ródnei!" },
+          { f: F.A4, b: null, d: 0.38, txt: "✨ Feliz Natal, Prof. Ródnei!" },
+          { f: F.C5, b: F.F3, d: 0.60, txt: "✨ Muita paz e luz..." },
+          { f: F.B4, b: null, d: 0.22, txt: "✨ Muita paz e luz..." },
+          { f: F.A4, b: null, d: 0.40, txt: "✨ Muita paz e luz..." },
+          { f: F.G4, b: F.C3, d: 0.60, txt: "🎶 Noite de amor..." },
+          { f: F.A4, b: null, d: 0.22, txt: "🎶 Noite de amor..." },
+          { f: F.G4, b: null, d: 0.40, txt: "🎶 Noite de amor..." },
+          { f: F.E4, b: F.C3, d: 1.05, txt: "❤️ Boas Festas! 🎶" }
+        ]
+      },
+      bateOSino: {
+        title: "Bate o Sino",
+        notes: [
+          { f: F.E4, b: F.C3, d: 0.24, txt: "🔔 Bate o sino pequenino," },
+          { f: F.E4, b: null, d: 0.24, txt: "🔔 Bate o sino pequenino," },
+          { f: F.E4, b: F.G3, d: 0.46, txt: "🔔 Bate o sino pequenino," },
+          { f: F.E4, b: F.C3, d: 0.24, txt: "✨ sino de Belém!" },
+          { f: F.E4, b: null, d: 0.24, txt: "✨ sino de Belém!" },
+          { f: F.E4, b: F.G3, d: 0.46, txt: "✨ sino de Belém!" },
+          { f: F.E4, b: F.C3, d: 0.24, txt: "🎄 Já nasceu o Deus menino" },
+          { f: F.G4, b: null, d: 0.24, txt: "🎄 Já nasceu o Deus menino" },
+          { f: F.C4, b: F.E3, d: 0.35, txt: "🎄 Já nasceu o Deus menino" },
+          { f: F.D4, b: null, d: 0.18, txt: "🎄 Já nasceu o Deus menino" },
+          { f: F.E4, b: F.C3, d: 0.80, txt: "🌟 para o nosso bem! 🎶" },
+          { f: F.F4, b: F.F3, d: 0.24, txt: "🕊️ Paz na Terra pede o sino," },
+          { f: F.F4, b: null, d: 0.24, txt: "🕊️ Paz na Terra pede o sino," },
+          { f: F.F4, b: F.A3, d: 0.35, txt: "🕊️ Paz na Terra pede o sino," },
+          { f: F.F4, b: null, d: 0.18, txt: "🕊️ alegre a cantar!" },
+          { f: F.F4, b: F.C3, d: 0.24, txt: "✨ Abençoe Deus menino" },
+          { f: F.E4, b: null, d: 0.24, txt: "✨ Abençoe Deus menino" },
+          { f: F.E4, b: F.G3, d: 0.24, txt: "✨ Abençoe Deus menino" },
+          { f: F.E4, b: null, d: 0.18, txt: "✨ este nosso lar!" },
+          { f: F.G4, b: F.G3, d: 0.24, txt: "🎉 Feliz Natal, Prof. Ródnei!" },
+          { f: F.G4, b: null, d: 0.24, txt: "🎉 Feliz Natal, Prof. Ródnei!" },
+          { f: F.F4, b: F.B3, d: 0.24, txt: "🎆 Próspero Ano Novo!" },
+          { f: F.D4, b: null, d: 0.24, txt: "🎆 Próspero Ano Novo!" },
+          { f: F.C4, b: F.C3, d: 0.90, txt: "🎄 Boas Festas! 🎶" }
+        ]
+      },
+      weWish: {
+        title: "We Wish You a Merry Christmas",
+        notes: [
+          { f: F.D4, b: F.G3, d: 0.30, txt: "🎄 We wish you a Merry Christmas," },
+          { f: F.G4, b: F.G3, d: 0.30, txt: "🎄 We wish you a Merry Christmas," },
+          { f: F.G4, b: null, d: 0.17, txt: "🎄 We wish you a Merry Christmas," },
+          { f: F.A4, b: null, d: 0.17, txt: "🎄 We wish you a Merry Christmas," },
+          { f: F.G4, b: null, d: 0.17, txt: "🎄 We wish you a Merry Christmas," },
+          { f: F.Fs4, b: null, d: 0.17, txt: "🎄 We wish you a Merry Christmas," },
+          { f: F.E4, b: F.C3, d: 0.30, txt: "✨ We wish you a Merry Christmas," },
+          { f: F.E4, b: null, d: 0.30, txt: "✨ We wish you a Merry Christmas," },
+          { f: F.E4, b: F.A3, d: 0.30, txt: "🎶 We wish you a Merry Christmas," },
+          { f: F.A4, b: F.A3, d: 0.30, txt: "🎶 We wish you a Merry Christmas," },
+          { f: F.A4, b: null, d: 0.17, txt: "🎶 We wish you a Merry Christmas," },
+          { f: F.B4, b: null, d: 0.17, txt: "🎶 We wish you a Merry Christmas," },
+          { f: F.A4, b: null, d: 0.17, txt: "🎶 We wish you a Merry Christmas," },
+          { f: F.G4, b: null, d: 0.17, txt: "🎶 We wish you a Merry Christmas," },
+          { f: F.Fs4, b: F.D3, d: 0.30, txt: "🌟 and a Happy New Year!" },
+          { f: F.D4, b: null, d: 0.30, txt: "🌟 and a Happy New Year!" },
+          { f: F.D4, b: F.B3, d: 0.30, txt: "🎆 Good tidings we bring" },
+          { f: F.B4, b: F.B3, d: 0.30, txt: "🎆 Good tidings we bring" },
+          { f: F.B4, b: null, d: 0.17, txt: "🎆 Good tidings we bring" },
+          { f: F.C5, b: null, d: 0.17, txt: "🎆 Good tidings we bring" },
+          { f: F.B4, b: null, d: 0.17, txt: "🎆 to you and your kin;" },
+          { f: F.A4, b: null, d: 0.17, txt: "🎆 to you and your kin;" },
+          { f: F.G4, b: F.E3, d: 0.30, txt: "❤️ We wish you a Merry Christmas" },
+          { f: F.E4, b: null, d: 0.30, txt: "❤️ We wish you a Merry Christmas" },
+          { f: F.D4, b: F.C3, d: 0.17, txt: "✨ and a Happy New Year!" },
+          { f: F.D4, b: null, d: 0.17, txt: "✨ and a Happy New Year!" },
+          { f: F.E4, b: F.C3, d: 0.30, txt: "✨ and a Happy New Year!" },
+          { f: F.A4, b: F.D3, d: 0.30, txt: "✨ and a Happy New Year!" },
+          { f: F.Fs4, b: null, d: 0.30, txt: "✨ and a Happy New Year!" },
+          { f: F.G4, b: F.G3, d: 0.85, txt: "🎄 Feliz Natal, Prof. Ródnei! 🎶" }
+        ]
+      },
+      joyToTheWorld: {
+        title: "Mundo Feliz",
+        notes: [
+          { f: F.C5, b: F.C3, d: 0.42, txt: "🎺 Mundo feliz, nasceu Jesus!" },
+          { f: F.B4, b: null, d: 0.30, txt: "🎺 Mundo feliz, nasceu Jesus!" },
+          { f: F.A4, b: F.F3, d: 0.18, txt: "🎺 Mundo feliz, nasceu Jesus!" },
+          { f: F.G4, b: F.C3, d: 0.60, txt: "✨ A Terra e o Céu cantai!" },
+          { f: F.F4, b: null, d: 0.24, txt: "✨ A Terra e o Céu cantai!" },
+          { f: F.E4, b: F.C3, d: 0.42, txt: "✨ A Terra e o Céu cantai!" },
+          { f: F.D4, b: F.G3, d: 0.42, txt: "🌟 Receba o Rei da paz," },
+          { f: F.C4, b: F.C3, d: 0.70, txt: "🌟 Receba o Rei da paz!" },
+          { f: F.G4, b: F.G3, d: 0.24, txt: "🎶 E cada coração," },
+          { f: F.A4, b: F.F3, d: 0.60, txt: "🎶 E cada coração," },
+          { f: F.A4, b: null, d: 0.24, txt: "🎄 prepare o seu lugar!" },
+          { f: F.B4, b: F.G3, d: 0.60, txt: "🎄 prepare o seu lugar!" },
+          { f: F.B4, b: null, d: 0.24, txt: "🎆 E o Céu e a natureza cantem," },
+          { f: F.C5, b: F.C3, d: 0.90, txt: "🎆 Feliz Natal & Ano Novo! ✨" }
+        ]
+      }
+    };
+
+    const lyricDisplay = document.getElementById("lyricDisplay");
+    const stopMusicBtn = document.getElementById("stopMusicBtn");
+    const trackBtns = document.querySelectorAll(".track-btn");
+
+    function clearSongTimers() {
+      songTimers.forEach(clearTimeout);
+      songTimers = [];
+    }
+
+    function stopMusic() {
+      clearSongTimers();
+      isMusicRunning = false;
+      stopMusicBtn.textContent = "▶️ Retomar Música";
+      trackBtns.forEach((b) => b.classList.remove("active"));
+      lyricDisplay.textContent = "Trilha sonora pausada. Clique em qualquer música ou em Retomar ✨";
+    }
+
+    function playTrackContinuous(trackKey) {
+      clearSongTimers();
+      const idx = trackOrder.indexOf(trackKey);
+      if (idx !== -1) currentTrackIdx = idx;
+
+      const track = playlist[trackOrder[currentTrackIdx]];
+      if (!track) return;
+
+      getCtx();
+      isMusicRunning = true;
+      stopMusicBtn.textContent = "⏹️ Parar Música";
+
+      trackBtns.forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-track") === trackOrder[currentTrackIdx]);
+      });
+
+      let elapsed = 0;
+      track.notes.forEach((n) => {
+        const t = setTimeout(() => {
+          if (!isMusicRunning) return;
+          playNote(n.f, n.d * 0.95, n.b, 0.15);
+          lyricDisplay.textContent = n.txt;
+        }, elapsed * 1000);
+        songTimers.push(t);
+        elapsed += n.d + 0.03;
+      });
+
+      // Avança automaticamente para a próxima música completa sem parar
+      const nextT = setTimeout(() => {
+        if (!isMusicRunning) return;
+        currentTrackIdx = (currentTrackIdx + 1) % trackOrder.length;
+        playTrackContinuous(trackOrder[currentTrackIdx]);
+      }, elapsed * 1000 + 350);
+      songTimers.push(nextT);
+    }
+
+    trackBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        playTrackContinuous(btn.getAttribute("data-track"));
+      });
+    });
+
+    stopMusicBtn.addEventListener("click", () => {
+      if (isMusicRunning) {
+        stopMusic();
+      } else {
+        playTrackContinuous(trackOrder[currentTrackIdx]);
+      }
+    });
+
+    /* ========= 3. FOGOS DE ARTIFÍCIO CONTÍNUOS (SÓ PARAM QUANDO QUISER) ========= */
+    const bgCanvas = document.getElementById("bgCanvas");
+    const bgCtx = bgCanvas.getContext("2d");
+    const fxCanvas = document.getElementById("fxCanvas");
+    const fxCtx = fxCanvas.getContext("2d");
+    const toggleFireworksBtn = document.getElementById("toggleFireworksBtn");
+
+    let snowflakes = [];
+    let sparks = [];
+    let fireworksActive = false;
+    let fireworksInterval = null;
+
+    function resizeCanvases() {
+      bgCanvas.width = window.innerWidth;
+      bgCanvas.height = window.innerHeight;
+      fxCanvas.width = window.innerWidth;
+      fxCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvases);
+    resizeCanvases();
+
+    for (let i = 0; i < 65; i++) {
+      snowflakes.push({
+        x: Math.random() * bgCanvas.width,
+        y: Math.random() * bgCanvas.height,
+        r: 1.5 + Math.random() * 2.8,
+        vy: 0.6 + Math.random() * 1.2,
+        vx: (Math.random() - 0.5) * 0.5
+      });
+    }
+
+    function spawnSingleBurst() {
+      const palette = [
+        "#fbbf24", "#f43f5e", "#38bdf8", "#10b981",
+        "#a855f7", "#fb923c", "#e879f9", "#2dd4bf", "#ffffff", "#60a5fa"
+      ];
+      const cx = fxCanvas.width * (0.14 + Math.random() * 0.72);
+      const cy = fxCanvas.height * (0.12 + Math.random() * 0.44);
+      const burstColor = palette[Math.floor(Math.random() * palette.length)];
+      const secondaryColor = palette[Math.floor(Math.random() * palette.length)];
+
+      for (let i = 0; i < 46; i++) {
+        const angle = (Math.PI * 2 * i) / 46;
+        const speed = 2.0 + Math.random() * 3.9;
+        sparks.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          size: 2.2 + Math.random() * 1.9,
+          color: i % 2 === 0 ? burstColor : secondaryColor
+        });
+      }
+    }
+
+    function startContinuousFireworks() {
+      if (fireworksActive) return;
+      fireworksActive = true;
+      toggleFireworksBtn.textContent = "🎆 Fogos de Artifício: ATIVOS (Parar)";
+      toggleFireworksBtn.classList.remove("btn-sec");
+      toggleFireworksBtn.classList.add("btn-gold");
+
+      spawnSingleBurst();
+      setTimeout(spawnSingleBurst, 280);
+
+      fireworksInterval = setInterval(() => {
+        if (!fireworksActive) return;
+        spawnSingleBurst();
+        if (Math.random() > 0.45) {
+          setTimeout(spawnSingleBurst, 260);
+        }
+      }, 950);
+    }
+
+    function stopContinuousFireworks() {
+      fireworksActive = false;
+      if (fireworksInterval) {
+        clearInterval(fireworksInterval);
+        fireworksInterval = null;
+      }
+      toggleFireworksBtn.textContent = "🎆 Fogos de Artifício: PARADOS (Ativar)";
+      toggleFireworksBtn.classList.remove("btn-gold");
+      toggleFireworksBtn.classList.add("btn-sec");
+    }
+
+    toggleFireworksBtn.addEventListener("click", () => {
+      if (fireworksActive) {
+        stopContinuousFireworks();
+      } else {
+        startContinuousFireworks();
+      }
+    });
+
+    /* ========= 4. ABERTURA DA CAIXA AZUL ========= */
+    const giftBox = document.getElementById("giftBox");
+    const giftScreen = document.getElementById("giftScreen");
+    const cardScreen = document.getElementById("cardScreen");
+
+    function openGift() {
+      giftBox.classList.add("opening");
+      playNote(523.25, 0.16);
+      setTimeout(() => playNote(659.25, 0.16), 110);
+      setTimeout(() => playNote(783.99, 0.35), 220);
+
+      setTimeout(() => {
+        giftScreen.classList.add("hidden");
+        cardScreen.classList.remove("hidden");
+        // Inicia imediatamente a trilha sonora contínua e os fogos contínuos
+        playTrackContinuous("noiteFeliz");
+        startContinuousFireworks();
+      }, 520);
+    }
+
+    giftBox.addEventListener("click", openGift);
+    document.getElementById("openGiftBtn").addEventListener("click", openGift);
+
+    document.getElementById("closeGiftBtn").addEventListener("click", () => {
+      stopMusic();
+      stopContinuousFireworks();
+      giftBox.classList.remove("opening");
+      cardScreen.classList.add("hidden");
+      giftScreen.classList.remove("hidden");
+    });
+
+    /* ========= 5. ELEMENTOS DA ÁRVORE (DESEJOS) + CARTÃO PENDURADO ========= */
+    const wishBanner = document.getElementById("wishBanner");
+    const tiles = document.querySelectorAll(".el-tile");
+
+    tiles.forEach((tile) => {
+      tile.addEventListener("click", () => {
+        tiles.forEach((t) => t.classList.remove("selected"));
+        tile.classList.add("selected");
+        wishBanner.textContent = tile.getAttribute("data-wish");
+        spawnSingleBurst();
+      });
+    });
+
+    const letterModal = document.getElementById("letterModal");
+    document.getElementById("treeCardBtn").addEventListener("click", () => {
+      letterModal.classList.remove("hidden");
+      spawnSingleBurst();
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      letterModal.classList.add("hidden");
+    });
+
+    letterModal.addEventListener("click", (e) => {
+      if (e.target === letterModal) {
+        letterModal.classList.add("hidden");
+      }
+    });
+
+    /* ========= 6. LOOP DE ANIMAÇÃO (NEVE + FOGOS) ========= */
+    function animate() {
+      bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+      bgCtx.fillStyle = "rgba(255, 255, 255, 0.72)";
+      for (const s of snowflakes) {
+        s.x += s.vx;
+        s.y += s.vy;
+        if (s.y > bgCanvas.height) {
+          s.y = -5;
+          s.x = Math.random() * bgCanvas.width;
+        }
+        bgCtx.beginPath();
+        bgCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        bgCtx.fill();
+      }
+
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      sparks = sparks.filter((p) => p.alpha > 0.02);
+      for (const p of sparks) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.045;
+        p.alpha *= 0.96;
+
+        fxCtx.save();
+        fxCtx.globalAlpha = p.alpha;
+        fxCtx.fillStyle = p.color;
+        fxCtx.shadowBlur = 9;
+        fxCtx.shadowColor = p.color;
+        fxCtx.beginPath();
+        fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        fxCtx.fill();
+        fxCtx.restore();
+      }
+
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>
